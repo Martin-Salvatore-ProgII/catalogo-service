@@ -89,6 +89,16 @@ docker compose down
 
 Agregando `-v` se borra también el volumen con los datos de la base.
 
+### Swagger UI
+
+Para ver y probar los endpoints desde el navegador (ADR-0083). Está apagado por defecto: se prende con `SWAGGER_ENABLED=true` en el `.env`, o solo para una vez con
+
+```
+SWAGGER_ENABLED=true docker compose up --build
+```
+
+y queda en `https://localhost:8081/swagger-ui.html` (el navegador pide aceptar el certificado autofirmado la primera vez). La página es pública, pero las operaciones siguen exigiendo el JWT de usuario: se carga con el botón **Authorize**. Los tokens los emite turnos: primero hay que iniciar sesión en su Swagger (`https://localhost:8080/swagger-ui.html`, `POST /api/authenticate`) y pegar acá el `id_token`.
+
 ### Sin Docker Compose
 
 Para probar el servicio a mano sin configurar nada, con una base descartable y una cátedra simulada (no hace falta la red de la cátedra):
