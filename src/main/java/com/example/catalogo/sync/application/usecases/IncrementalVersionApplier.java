@@ -86,6 +86,8 @@ class IncrementalVersionApplier {
 		Map<Long, Professional> professionals = new LinkedHashMap<>();
 		Map<Long, WeeklySchedule> schedules = new LinkedHashMap<>();
 
+		// carga en cada LinkedHashMap el id y la entidad COMPLETA del Hash de Redis
+		// readAll devuelve TRUE si sale bien, poner ! hace que si da false en cualquiera de los tres salta el WARN
 		if (!readAll(changes.getCategoryIds(), catalogChangesPort::findCategories, Category::getId, categories)
 				|| !readAll(changes.getProfessionalIds(), catalogChangesPort::findProfessionals, Professional::getId, professionals)
 				|| !readAll(changes.getWeeklyScheduleIds(), catalogChangesPort::findWeeklySchedules, WeeklySchedule::getId, schedules)) {
@@ -93,6 +95,7 @@ class IncrementalVersionApplier {
 			return null; // Null si algo no está en Redis.
 		}
 
+		// aca se cargan los nuevos valores (no cambios, sino que no existian en la DB local)
 		// Los horarios apuntan a un profesional y los profesionales a una categoría. Se completa de
 		// abajo hacia arriba: el profesional que falte puede, a su vez, traer una categoría que falte.
 		List<Long> professionalRefs = schedules.values().stream().map(WeeklySchedule::getProfessionalId).toList();

@@ -111,7 +111,7 @@ public class SynchronizeCatalogUseCaseImpl implements SynchronizeCatalogUseCase 
 	// se puede verificar, devuelve hasta dónde llegó, y esa versión queda sin aplicar.
 	private Long applyVersions(long local, long current) {
 		long reached = local;
-		for (long version = local + 1; version <= current; version++) {
+		for (long version = local + 1; version <= current; version++) { // itera sobre las n nuevas versiones
 			// Aplicar una versión apaga la marca de "en curso"; si faltan más, se vuelve a encender.
 			syncStateRepository.markSyncStarted();
 			IncrementalVersionResult result = incrementalVersionApplier.apply(version);
