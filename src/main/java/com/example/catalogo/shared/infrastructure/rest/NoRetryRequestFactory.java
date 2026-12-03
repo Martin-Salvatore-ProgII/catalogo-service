@@ -12,8 +12,8 @@ import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 
 /**
- * Fábrica de la conexión HTTP del cliente REST de la cátedra, con los timeouts configurados y sin
- * reintentos propios.
+ * Fábrica de la conexión HTTP del cliente REST de la cátedra, con los timeouts configurados y desactiva reintentos
+ * ocultos del cliente HTTP, para que los unicos reintentos sean de CatedraReadExecutor
  */
 public final class NoRetryRequestFactory {
 
@@ -34,10 +34,9 @@ public final class NoRetryRequestFactory {
 				.build();
 		CloseableHttpClient httpClient = HttpClients.custom()
 				.setConnectionManager(connectionManager)
-				.disableAutomaticRetries()
+				.disableAutomaticRetries()  // deshabilitacion de los reintentos
 				.build();
 		return new HttpComponentsClientHttpRequestFactory(httpClient);
 	}
 
 }
-// se arma el 
